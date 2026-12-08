@@ -1,0 +1,17 @@
+{
+  "input": "output/meta_training_data_5y.csv",
+  "observations": 1255,
+  "last_date": "2026-10-30",
+  "last_close": 614.989990234,
+  "daily_mean": 0.0005117055738300975,
+  "daily_log_return_mean": 0.0005117055738300975,
+  "daily_sample_variance": 0.0008311197473209887,
+  "daily_sample_std": 0.028829147530251197,
+  "daily_mu": 0.0009272654474905918,
+  "daily_sigma": 0.028829147530251197,
+  "yearly_log_return_mean": 0.12894980460518457,
+  "yearly_std": 0.45764852925021965,
+  "yearly_mu": 0.23367089276762915,
+  "yearly_sigma": 0.45764852925021965,
+  "trading_days_per_year": 252
+}
