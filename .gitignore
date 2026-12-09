@@ -224,3 +224,5 @@ __marimo__/
 
 # Generated data
 output/*.csv
+
+.DS_Store

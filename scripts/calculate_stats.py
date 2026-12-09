@@ -53,8 +53,8 @@ def read_training_data(input_path: Path) -> tuple[list[float], str, float]:
             last_date = row["date"]
             last_close = close
 
-    if len(returns) < 2:
-        raise ValueError("At least two log returns are required.")
+    if len(returns) < 4:
+        raise ValueError("At least four log returns are required.")
     return returns, last_date, last_close
 
 
@@ -66,6 +66,26 @@ def calculate_stats(input_path: Path) -> dict[str, float | int | str]:
         (log_return - daily_mean) ** 2 for log_return in returns
     ) / (count - 1)
     daily_std = math.sqrt(daily_variance)
+    central_second = math.fsum(
+        (log_return - daily_mean) ** 2 for log_return in returns
+    ) / count
+    central_third = math.fsum(
+        (log_return - daily_mean) ** 3 for log_return in returns
+    ) / count
+    central_fourth = math.fsum(
+        (log_return - daily_mean) ** 4 for log_return in returns
+    ) / count
+    daily_skewness = (
+        math.sqrt(count * (count - 1))
+        / (count - 2)
+        * central_third
+        / central_second ** 1.5
+    )
+    daily_excess_kurtosis = (
+        (count - 1)
+        / ((count - 2) * (count - 3))
+        * ((count + 1) * (central_fourth / central_second**2 - 3) + 6)
+    )
     daily_mu = daily_mean + (daily_std**2 / 2)
     yearly_log_return_mean = TRADING_DAYS_PER_YEAR * daily_mean
     yearly_std = math.sqrt(TRADING_DAYS_PER_YEAR) * daily_std
@@ -80,6 +100,8 @@ def calculate_stats(input_path: Path) -> dict[str, float | int | str]:
         "daily_log_return_mean": daily_mean,
         "daily_sample_variance": daily_variance,
         "daily_sample_std": daily_std,
+        "daily_skewness": daily_skewness,
+        "daily_excess_kurtosis": daily_excess_kurtosis,
         "daily_mu": daily_mu,
         "daily_sigma": daily_std,
         "yearly_log_return_mean": yearly_log_return_mean,

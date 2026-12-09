@@ -7,6 +7,8 @@
   "daily_log_return_mean": 0.0005117055738300975,
   "daily_sample_variance": 0.0008311197473209887,
   "daily_sample_std": 0.028829147530251197,
+  "daily_skewness": -1.0281166808306554,
+  "daily_excess_kurtosis": 22.522122460574302,
   "daily_mu": 0.0009272654474905918,
   "daily_sigma": 0.028829147530251197,
   "yearly_log_return_mean": 0.12894980460518457,

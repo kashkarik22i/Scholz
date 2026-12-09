@@ -105,8 +105,8 @@ python scripts/prepare_training_data.py \
 
 ### Calculate prediction statistics
 
-Calculate the daily sample mean and variance, daily GBM parameters, and
-annualized reference values:
+Calculate the daily sample mean and variance, skewness, kurtosis, daily GBM
+parameters, and annualized reference values:
 
 ```bash
 python scripts/calculate_stats.py \
@@ -128,7 +128,10 @@ daily_mu = daily_log_return_mean + daily_sigma^2 / 2
 
 Annualized reference values are also included using 252 trading days.
 The statistics are written as JSON and include `daily_mu` and `daily_sigma`,
-which are the parameters used by the prediction script.
+which are the parameters used by the prediction script. They also include
+unbiased sample skewness (`daily_skewness`) and unbiased Fisher excess
+kurtosis (`daily_excess_kurtosis`). A normal distribution has skewness 0 and
+excess kurtosis 0.
 
 ### Generate prediction samples
 
